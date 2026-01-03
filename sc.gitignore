@@ -1,0 +1,69 @@
+===============================
+ Python cache & compiled files
+===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+===============================
+ Virtual environments
+===============================
+venv/
+.env/
+.venv/
+
+===============================
+ Jupyter Notebook checkpoints
+===============================
+.ipynb_checkpoints/
+
+===============================
+ OS-specific files
+===============================
+.DS_Store
+Thumbs.db
+
+===============================
+ Streamlit cache & logs
+===============================
+.streamlit/
+*.log
+
+===============================
+ Editor / IDE settings
+===============================
+.vscode/
+.idea/
+
+===============================
+ Temporary & backup files
+===============================
+*.tmp
+*.bak
+*.swp
+*~
+
+===============================
+ Data science artifacts
+ (generated outputs, not raw data)
+===============================
+outputs/
+results/
+figures/
+plots/
+
+===============================
+ Large media files (keep repo clean)
+===============================
+*.mp4
+*.mov
+*.avi
+*.gif
+
+===============================
+ Do NOT ignore core project files
+===============================
+# supply_chain_data.csv
+# sc.py
+# Supply_Management.ipynb

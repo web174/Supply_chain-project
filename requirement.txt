@@ -1,0 +1,271 @@
+================================================================================
+              SUPPLY CHAIN MANAGEMENT ML PROJECT
+           Requirements Specification Document v1.0
+================================================================================
+
+PROJECT INFORMATION
+-------------------
+Title       : Supply Chain Management - Demand Forecasting & Analytics
+Domain      : Data Analytics, Machine Learning & Supply Chain Optimization
+Level       : Intermediate
+Tools       : Python, SQL, Excel, Machine Learning, Neural Networks
+
+
+================================================================================
+                        INSTALLATION INSTRUCTIONS
+================================================================================
+
+QUICK START:
+    pip install -r requirements.txt
+
+OR INSTALL INDIVIDUALLY:
+    pip install package_name==version_number
+
+================================================================================
+                        REQUIRED PYTHON LIBRARIES
+================================================================================
+
+1. CORE DATA MANIPULATION LIBRARIES
+   ---------------------------------
+
+   pandas==2.1.4
+   Purpose: Data manipulation, CSV reading, data cleaning, time series analysis
+   Use: DataFrames, date feature engineering, supply chain data transformation
+   
+   numpy==1.26.2
+   Purpose: Numerical computing, array operations, mathematical functions
+   Use: Statistical analysis, data scaling, numerical preprocessing
+
+
+2. DATA VISUALISATION LIBRARIES
+   -----------------------------
+
+   matplotlib==3.8.2
+   Purpose: Primary plotting library for creating static visualisations
+   Use: Training/validation loss curves, scatter plots, time series plots
+   
+   seaborn==0.13.0
+   Purpose: Statistical data visualisation with enhanced aesthetics
+   Use: Distribution plots, correlation heatmaps, supply chain metrics
+
+
+3. MACHINE LEARNING & DEEP LEARNING LIBRARIES
+   -------------------------------------------
+
+   scikit-learn==1.3.2
+   Purpose: Machine learning algorithms and preprocessing utilities
+   Use: Train-test split, StandardScaler, model evaluation metrics (MSE)
+   
+   tensorflow==2.15.0
+   Purpose: Deep learning framework for neural network implementation
+   Use: Demand forecasting model, Sequential neural networks, model training
+   
+   keras==2.15.0
+   Purpose: High-level neural networks API (integrated with TensorFlow)
+   Use: Model architecture design, layer creation, model compilation
+
+
+4. WEB APPLICATION & DASHBOARD
+   ----------------------------
+
+   streamlit==1.29.0
+   Purpose: Interactive web-based dashboard for real-time analytics
+   Use: Supply chain metrics visualization, interactive data exploration
+   
+   plotly==5.18.0
+   Purpose: Interactive plotting for dynamic dashboards
+   Use: Real-time supply chain monitoring, interactive charts
+
+
+5. DATA PROCESSING & FILE HANDLING
+   --------------------------------
+
+   openpyxl==3.1.2
+   Purpose: Excel file reading and writing
+   Use: Loading supply chain data from Excel files
+   
+   xlrd==2.0.1
+   Purpose: Reading older Excel file formats (.xls)
+   Use: Legacy Excel file compatibility
+
+
+6. UTILITY LIBRARIES
+   ------------------
+
+   python-dateutil==2.8.2
+   Purpose: Advanced date/time parsing and manipulation
+   Use: Converting date columns, time-based feature engineering
+   
+   scipy==1.11.4
+   Purpose: Scientific computing and statistical functions
+   Use: Advanced mathematical operations, optimization algorithms
+
+
+7. OPTIONAL LIBRARIES (Uncomment if needed)
+   -----------------------------------------
+
+   # prophet==1.1.5
+   # Purpose: Time series forecasting by Facebook
+   # Use: Alternative forecasting method for demand prediction
+   
+   # xgboost==2.0.3
+   # Purpose: Gradient boosting machine learning library
+   # Use: Alternative ML model for demand forecasting
+   
+   # sqlalchemy==2.0.23
+   # Purpose: SQL toolkit and ORM for database connections
+   # Use: Connecting to SQL databases for data extraction
+
+================================================================================
+                          SYSTEM REQUIREMENTS
+================================================================================
+
+Python Version    : 3.8 or higher (Recommended: 3.9 - 3.11)
+Operating System  : Windows, macOS, or Linux
+RAM              : Minimum 8GB (16GB recommended for neural network training)
+Storage          : At least 2GB free space
+GPU              : Optional (CUDA-enabled GPU for faster training)
+Internet         : Required for package installation and Streamlit dashboard
+
+================================================================================
+                         PROJECT DELIVERABLES
+================================================================================
+
+DATA PREPROCESSING
+  - Handle missing values in supply chain data
+  - Convert date columns to datetime format
+  - Create time-based features (Month, DayOfWeek, Quarter)
+  - One-hot encode categorical variables (Promotion, Weather, Economic Indicators)
+  - Feature scaling using StandardScaler
+  - Train-test split (80-20 ratio)
+
+EXPLORATORY DATA ANALYSIS
+  - Production volumes and stock level analysis
+  - Revenue distribution by location
+  - Manufacturing costs by supplier
+  - Lead time analysis by product type
+  - Shipping costs by carrier comparison
+  - Transportation routes frequency analysis
+  - Supply chain risk distribution
+  - Sustainability factors assessment
+
+MACHINE LEARNING MODEL
+  - Neural Network Architecture:
+    * Input Layer: Dynamic based on features
+    * Hidden Layer 1: 128 neurons (ReLU activation)
+    * Hidden Layer 2: 64 neurons (ReLU activation)
+    * Hidden Layer 3: 32 neurons (ReLU activation)
+    * Output Layer: 1 neuron (Linear)
+  - Optimizer: Adam
+  - Loss Function: Mean Squared Error (MSE)
+  - Training: 50 epochs with 20% validation split
+
+MODEL EVALUATION
+  - Mean Squared Error calculation on test set
+  - True vs Predicted values scatter plot
+  - Training and validation loss curves
+  - Model performance metrics documentation
+
+MODEL DEPLOYMENT
+  - Save trained model as .h5 file
+  - Load model for future predictions
+  - Implement prediction pipeline for new data
+  - Real-time forecasting capability
+
+STREAMLIT DASHBOARD
+  - Interactive supply chain metrics visualization
+  - Real-time data analysis interface
+  - Key performance indicators (KPIs)
+  - Trend identification and pattern recognition
+
+FINAL REPORT COMPONENTS
+  - Executive summary
+  - Data preprocessing methodology
+  - Model architecture explanation
+  - Performance evaluation results
+  - Deployment strategy
+  - Recommendations for supply chain optimization
+
+================================================================================
+                        TROUBLESHOOTING GUIDE
+================================================================================
+
+COMMON ISSUES AND SOLUTIONS:
+
+1. TensorFlow Installation Issues:
+   pip install tensorflow==2.15.0 --no-cache-dir
+
+2. GPU Support (Optional):
+   pip install tensorflow-gpu==2.15.0
+
+3. Outdated pip version:
+   pip install --upgrade pip
+
+4. Permission errors:
+   pip install --user -r requirements.txt
+
+5. Check Python version:
+   python --version
+   (Ensure it shows 3.8 or higher)
+
+6. Windows compilation errors:
+   pip install --only-binary :all: package_name
+
+7. Streamlit port already in use:
+   streamlit run app.py --server.port 8502
+
+8. Memory errors during training:
+   Reduce batch size or use smaller neural network architecture
+
+================================================================================
+                    DATASET REQUIREMENTS
+================================================================================
+
+REQUIRED COLUMNS FOR DEMAND FORECASTING:
+  - Date: Transaction date (datetime format)
+  - ProductID: Unique product identifier
+  - HistoricalSales: Past sales data (target variable)
+  - Promotion: Promotional activities (binary/categorical)
+  - Price: Product price
+  - Weather: Weather conditions (optional)
+  - EconomicIndicators: Economic metrics (optional)
+
+SUPPLY CHAIN DATASET FEATURES:
+  - Product Type, SKU, Price, Availability
+  - Number of products sold, Revenue generated
+  - Customer demographics, Stock levels
+  - Lead times, Order quantities
+  - Shipping times, Shipping carriers, Shipping costs
+  - Supplier name, Location
+  - Production volumes, Manufacturing lead time
+  - Manufacturing costs, Inspection results
+  - Defect rates, Transportation modes
+  - Routes, Costs
+
+================================================================================
+                         PROFESSIONAL NOTES
+================================================================================
+
+This requirements file follows industry best practices:
+- All versions are pinned for reproducibility
+- Libraries are categorised by purpose
+- Complete documentation for each dependency
+- Scalable for future enhancements
+- Production-ready configuration
+- Includes both traditional ML and deep learning frameworks
+
+These libraries represent the standard toolkit for professional supply chain
+analytics and machine learning applications. They are widely adopted in the
+industry for their reliability, performance, extensive community support,
+and proven track record in enterprise environments.
+
+KEY PROJECT FEATURES:
+- Demand forecasting using neural networks
+- Interactive dashboard for real-time monitoring
+- Comprehensive supply chain analytics
+- End-to-end ML pipeline from data to deployment
+- Scalable architecture for enterprise applications
+
+================================================================================
+                              END OF DOCUMENT
+================================================================================
